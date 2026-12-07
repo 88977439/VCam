@@ -1,3 +1,4 @@
+
 name: Build VCam
 
 on:
@@ -9,7 +10,7 @@ on:
 jobs:
   build:
     name: Build iOS Tweak
-    runs-on: macos-15
+    runs-on: macos-14
     
     steps:
     - name: Checkout
@@ -64,7 +65,6 @@ jobs:
         # If ar worked, try tar
         tar -xf data.tar* 2>/dev/null && find . -name "*.dylib" -exec cp {} ./VCam.dylib \; 2>/dev/null
         ls -lh
-
     - name: Upload dylib
       uses: actions/upload-artifact@v4
       with:
